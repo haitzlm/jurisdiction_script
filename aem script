@@ -1,0 +1,33 @@
+//This script gets installed in AEM on the cross jurisdictional pages to install the springshare widget and supress the Ocelot widget that is inherited from the main AEM template.  
+<script src="https://ucba.libanswers.com/load_chat.php?hash=25f0b6cccecc195244f606c5fa676e0d">
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  function hideElements() {
+    var chatTools = document.querySelectorAll(".MaxAI");
+    if (chatTools.length > 0) {
+      chatTools.forEach(function(chatTool) {
+        chatTool.style.display = "none";
+      });
+    }
+  }
+
+  // Run hideElements initially in case the elements are already in the DOM
+  hideElements();
+
+  // Create a MutationObserver to watch for new elements being added to the DOM
+  var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.addedNodes.length > 0) {
+        hideElements();
+      }
+    });
+  });
+
+  // Configure the observer to watch for child list changes
+  var config = { childList: true, subtree: true };
+
+  // Start observing the document
+  observer.observe(document.body, config);
+});
+</script>
