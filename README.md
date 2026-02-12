@@ -4,7 +4,7 @@ Use the "Script" element.
 Put as close to closing body tag as possible.
 Here's what it does:
 
-Chat Widget Override (AEM)
+<h1>Chat Widget Override (AEM)</h1>
 Purpose
 
 Some cross-jurisdictional pages must use Springshare (LibAnswers) chat instead of the default Ocelot (MaxAI) chat.
@@ -16,23 +16,23 @@ They can only override or hide it after the page renders.
 
 This script handles that override.
 
-What This Script Does
+<h2>What This Script Does</h2>
 
 The script:
 
-Loads the Springshare chat widget
+-Loads the Springshare chat widget
 
-Finds any Ocelot (.MaxAI) elements
+-Finds any Ocelot (.MaxAI) elements
 
-Hides them
+-Hides them
 
-Continues watching the page and hides them again if they appear later
+-Continues watching the page and hides them again if they appear later
 
-Important Behavior
+<h1>Important Behavior</h1>
 
 This is visual suppression only.
 
-Behavior	Result
+<h1>Behavior	Result</h1>
 Ocelot downloads	Yes
 Ocelot JavaScript runs	Yes
 Network requests occur	Yes
@@ -40,28 +40,28 @@ Ocelot visible to users	No (hidden)
 
 The widget is still loaded and executed — it is simply not displayed.
 
-Why This Is Necessary
+<h1>Why This Is Necessary</h1>
 
-Template inheritance:
+-Template inheritance:
 
-Base template (loads Ocelot globally)
+--Base template (loads Ocelot globally)
    └── Section template
         └── Subsection template
              └── This page (needs Springshare instead)
 
 
-Since Ocelot is injected at the base template level, lower templates:
+-Since Ocelot is injected at the base template level, lower templates:
 
-cannot remove the script
+--cannot remove the script
 
-cannot stop it from loading
+--cannot stop it from loading
 
-cannot disable execution
+--cannot disable execution
 
-They can only hide it after render.
+--They can only hide it after render.
 
-Script Overview
-Load Springshare
+<h1>Script Overview</h1>
+-Load Springshare
 <script src="https://ucba.libanswers.com/load_chat.php?hash=..."></script>
 
 
@@ -88,16 +88,16 @@ Some chat widgets load asynchronously.
 
 A MutationObserver watches the DOM and re-hides Ocelot if it is added later.
 
-Summary
+<h1>Summary</h1>
 
 This script:
 
-loads Springshare
+-loads Springshare
 
-hides/hooks any .MaxAI (Ocelot) elements
+-hides/hooks any .MaxAI (Ocelot) elements
 
-continuously suppresses them as the DOM changes
+-continuously suppresses them as the DOM changes
 
-It ensures only Springshare is visible on these pages while the inherited Ocelot widget remains hidden.
+-It ensures only Springshare is visible on these pages while the inherited Ocelot widget remains hidden.
 
-If you'd like, I can also format this into a shorter “inline comment block” version to paste directly above the script in AEM for future maintainers
+
